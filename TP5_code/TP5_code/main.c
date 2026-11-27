@@ -43,6 +43,6 @@ int main(void)
 
 	printf("Vous avez saisi : %s\n", saisie);
 	printf("Vous avez mis %ld millisecondes pour taper la phrase.\n", temps);
-	printf("Longeur de la phrase : %d\n", longeur(phrase));
+	printf("Longeur de la phrase : %d\n", longeur(saisie));
 	return 0;
 }
