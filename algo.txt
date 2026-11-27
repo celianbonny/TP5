@@ -1,0 +1,30 @@
+DEBUT
+    charger les phrases depuis le fichier "phrases.txt"
+    lire le record dans le fichier "record.txt"
+    scoreTotal <- 0
+    continuer <- VRAI
+
+    TANT QUE continuer
+        choisir une phrase au hasard
+        afficher la phrase
+        démarrer le chrono
+        lire la saisie du joueur
+        temps <- arrêter le chrono        (en millisecondes)
+
+        SI la saisie est vide ALORS
+            continuer <- FAUX
+        SINON
+            distance  <- levenshtein(phrase, saisie)
+            precision <- calculer à partir de la distance   (en %)
+            score     <- (100 * longueur * precision) / temps
+            scoreTotal <- scoreTotal + score
+            afficher precision, temps, score, scoreTotal
+        FIN SI
+    FIN TANT QUE
+
+    afficher scoreTotal
+    SI scoreTotal > record ALORS
+        enregistrer scoreTotal dans "record.txt"
+        afficher "Nouveau record !"
+    FIN SI
+FIN
